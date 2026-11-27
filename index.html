@@ -918,9 +918,12 @@ function srsUpdate(item, ok){
 }
 function record(item, mode, given, ok){ logAttempt(item, mode, given, ok); srsUpdate(item, ok); }
 const dueItems = () => Object.values(srs).filter(r=>r.due<=todayStr()).sort((a,b)=>a.box-b.box||b.misses-a.misses);
+const umlFold = t => t.replace(/ä|ae/g,"a").replace(/ö|oe/g,"o").replace(/ü|ue/g,"u");
+/* "und ich gehe" = "und gehe": repeating the subject after und/aber/oder is also correct */
+const dropRepeatSubj = t => t.replace(/\b(und|aber|oder) (ich|du|er|sie|es|wir|ihr) (?=\S)/g, (m,c,p,off)=> (" "+t.slice(0,off)+" ").includes(" "+p+" ") ? c+" " : m);
 function checkAnswer(given, expected){
-  const g=normS(given), r=normS(expected);
-  if(g===r) return "ok"; if(unUml(g)===unUml(r)) return "uml"; return "no";
+  const g=dropRepeatSubj(normS(given)), r=dropRepeatSubj(normS(expected));
+  if(g===r) return "ok"; if(umlFold(g)===umlFold(r)) return "uml"; return "no";
 }
 function markWords(given, expected){
   const mine = new Set(unUml(normS(given)).split(" "));
@@ -1444,9 +1447,10 @@ $("#view").addEventListener("submit", e=>{
     if(!inp.value.trim()){ fb.textContent="Escreve o que ouviste primeiro."; return; }
     dt.answered=true; inp.disabled=true;
     const g=normS(inp.value), r=normS(c.de);
-    record({de:c.de,pt:c.pt,kind:"frase"},"ditado",inp.value, g===r||unUml(g)===unUml(r));
-    if(g===r){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo! <span class="pron">${esc(c.pt)}</span>`; }
-    else if(unUml(g)===unUml(r)){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo — atenção aos tremas: <b>${esc(c.de)}</b>`; }
+    const dres = checkAnswer(inp.value, c.de);
+    record({de:c.de,pt:c.pt,kind:"frase"},"ditado",inp.value, dres!=="no");
+    if(dres==="ok"){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo! <span class="pron">${esc(c.pt)}</span>`; }
+    else if(dres==="uml"){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo — atenção aos tremas: <b>${esc(c.de)}</b>`; }
     else { inp.classList.add("wrong"); const mine=new Set(unUml(g).split(" "));
       fb.innerHTML=`❌ Certo: <b>${esc(c.de).split(" ").map(w=>mine.has(unUml(normS(w)))?w:`<u style="color:var(--bad)">${w}</u>`).join(" ")}</b><br><span class="pron">${esc(c.pt)}</span>${whyButton(inp.value,c.de)}`; }
     $("#dtNext").hidden=false; return;
@@ -1463,9 +1467,10 @@ $("#view").addEventListener("submit", e=>{
   const q = qz.qs[qz.i], inp = $("#qzIn"), given = norm(inp.value);
   if(!given){ $("#qzFb").textContent = "Escreve uma resposta primeiro."; return; }
   qz.answered = true;
-  const ok = q.full ? normS(inp.value)===normS(q.answer) : (given===norm(q.answer) || (q.type==="pt-type" && given===norm(q.w.word) && !q.w.art));
+  const res = checkAnswer(inp.value, q.answer);
+  const ok = res!=="no" || (q.type==="pt-type" && checkAnswer(inp.value, q.w.word)!=="no" && !q.w.art);
   record(itemOf(q),"teste",inp.value,ok);
-  if(ok){ qz.score++; inp.classList.add("right"); $("#qzFb").textContent = "✅ Certo!"; }
+  if(ok){ qz.score++; inp.classList.add("right"); if(res==="uml") $("#qzFb").innerHTML = `✅ Certo — atenção aos tremas: <b>${esc(q.answer)}</b>`; else $("#qzFb").textContent = "✅ Certo!"; }
   else {
     inp.classList.add("wrong");
     const missArt = q.type==="pt-type" && q.w.art && given===norm(q.w.word);
