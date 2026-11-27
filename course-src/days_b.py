@@ -3,9 +3,9 @@ D = {}
 
 D[15] = dict(
  tip=("Passado: haben (2.º lugar) + ge…t no FIM: Ich habe gespielt. 🇨🇭 No suíço quase só se usa este passado.",
-      "Past: haben (2nd place) + ge…t at the END: Ich habe gespielt. 🇨🇭 Swiss German uses almost only this past form."),
+      "To say what you did: habe + a ge… word at the END. Ich habe gespielt = I played. 🇨🇭 Swiss German talks about the past almost only like this."),
  words=[
-  ("gemacht","","other","feito (machen)","done, made (machen)","guemárrt","ge-MAKHT","Was hast du gemacht?","O que fizeste?","What did you do?",None,"gmacht","Was häsch gmacht?",None),
+  ("gemacht","","other","feito (machen)","did, made (machen)","guemárrt","ge-MAKHT","Was hast du gemacht?","O que fizeste?","What did you do?",None,"gmacht","Was häsch gmacht?",None),
   ("gespielt","","other","brincado, jogado (spielen)","played (spielen)","guechpílt","ge-SHPEELT","Ich habe mit Leo gespielt.","Brinquei com o Leo.","I played with Leo.",None,"gspilt","Ich ha mit em Leo gspilt.",None),
   ("gelernt","","other","aprendido (lernen)","learned (lernen)","guelérnt","ge-LAIRNT","Ich habe viel gelernt.","Aprendi muito.","I learned a lot.",None,"glernt","Ich ha vill glernt.",None),
  ],
@@ -40,11 +40,11 @@ D[15] = dict(
 
 D[16] = dict(
  tip=("Verbos de movimento usam sein: Ich bin gegangen, ich bin gefahren.",
-      "Verbs of movement use sein: Ich bin gegangen, ich bin gefahren."),
+      "When you go somewhere, say bin instead of habe: Ich bin gegangen = I went."),
  words=[
-  ("gegangen","","other","ido (gehen)","gone, walked (gehen)","guegángen","ge-GANG-en","Ich bin nach Hause gegangen.","Fui para casa.","I went home.",None,"gange","Ich bi hei gange.",None),
-  ("gefahren","","other","ido (de carro, comboio…) (fahren)","gone by vehicle (fahren)","guefáren","ge-FAH-ren","Wir sind mit dem Zug gefahren.","Fomos de comboio.","We went by train.",None,"gfahre","Mir sind mit em Zug gfahre.",None),
-  ("gekommen","","other","vindo, chegado (kommen)","come, arrived (kommen)","guekómen","ge-KOM-en","Oma ist gestern gekommen.","A avó chegou ontem.","Grandma came yesterday.",None,"cho","D Oma isch geschter cho.",None),
+  ("gegangen","","other","ido (gehen)","went, walked (gehen)","guegángen","ge-GANG-en","Ich bin nach Hause gegangen.","Fui para casa.","I went home.",None,"gange","Ich bi hei gange.",None),
+  ("gefahren","","other","ido (de carro, comboio…) (fahren)","went by car, bus or train (fahren)","guefáren","ge-FAH-ren","Wir sind mit dem Zug gefahren.","Fomos de comboio.","We went by train.",None,"gfahre","Mir sind mit em Zug gfahre.",None),
+  ("gekommen","","other","vindo, chegado (kommen)","came (kommen)","guekómen","ge-KOM-en","Oma ist gestern gekommen.","A avó chegou ontem.","Grandma came yesterday.",None,"cho","D Oma isch geschter cho.",None),
  ],
  frases=[
   ("Wo bist du gewesen?","Onde estiveste?","Where have you been?","Wo bisch gsi?"),
@@ -77,11 +77,11 @@ D[16] = dict(
 
 D[17] = dict(
  tip=("Verbos irregulares acabam em -en: gegessen, getrunken, gesehen.",
-      "Irregular verbs end in -en: gegessen, getrunken, gesehen."),
+      "Some of these words end in -en: gegessen (ate), getrunken (drank), gesehen (saw)."),
  words=[
-  ("gegessen","","other","comido (essen)","eaten (essen)","gueguéssen","ge-GESS-en","Ich habe Pizza gegessen.","Comi pizza.","I ate pizza.",None,"gässe","Ich ha Pizza gässe.",None),
-  ("getrunken","","other","bebido (trinken)","drunk (trinken)","guetrúnken","ge-TROONK-en","Er hat Saft getrunken.","Ele bebeu sumo.","He drank juice.",None,"trunke","Er hät Saft trunke.",None),
-  ("gesehen","","other","visto (sehen)","seen (sehen)","guezêen","ge-ZAY-en","Hast du das gesehen?","Viste aquilo?","Did you see that?",None,"gseh","Häsch das gseh?",None),
+  ("gegessen","","other","comido (essen)","ate (essen)","gueguéssen","ge-GESS-en","Ich habe Pizza gegessen.","Comi pizza.","I ate pizza.",None,"gässe","Ich ha Pizza gässe.",None),
+  ("getrunken","","other","bebido (trinken)","drank (trinken)","guetrúnken","ge-TROONK-en","Er hat Saft getrunken.","Ele bebeu sumo.","He drank juice.",None,"trunke","Er hät Saft trunke.",None),
+  ("gesehen","","other","visto (sehen)","saw (sehen)","guezêen","ge-ZAY-en","Hast du das gesehen?","Viste aquilo?","Did you see that?",None,"gseh","Häsch das gseh?",None),
  ],
  frases=[
   ("Hast du schon gegessen?","Já comeste?","Have you eaten yet?","Häsch scho gässe?"),
@@ -114,7 +114,7 @@ D[17] = dict(
 
 D[18] = dict(
  tip=("Para sein e haben no passado diz-se war e hatte. 🇨🇭 O suíço não tem esta forma: diz «Ich bi gsi», «Ich ha gha».",
-      "For sein and haben in the past, people say war and hatte. 🇨🇭 Swiss German doesn't have this form: it says «Ich bi gsi», «Ich ha gha»."),
+      "war = was, hatte = had. 🇨🇭 In Swiss German people say «Ich bi gsi» (I was) and «Ich ha gha» (I had)."),
  words=[
   ("war","","verb","estava, era, estive (passado de sein)","was (past of sein)","var","var","Es war super!","Foi ótimo!","It was great!",
    ["war","warst","war","waren","wart","waren"],"bi gsi","Es isch super gsi!",["bi gsi","bisch gsi","isch gsi","sind gsi","sind gsi","sind gsi"]),
@@ -152,7 +152,7 @@ D[18] = dict(
 
 D[19] = dict(
  tip=("Ich mag … = gosto de … (coisas, comida, pessoas). Ich spiele gern = gosto de brincar (ações).",
-      "Ich mag … = I like … (things, food, people). Ich spiele gern = I like playing (actions)."),
+      "Ich mag … = I like … (food, animals, people). Ich spiele gern = I like playing (doing things)."),
  words=[
   ("mögen","","verb","gostar de","to like","mœguen","MUR-gen","Ich mag Schokolade.","Gosto de chocolate.","I like chocolate.",
    ["mag","magst","mag","mögen","mögt","mögen"],"möge","Ich mag Schoggi.",["mag","magsch","mag","möged","möged","möged"]),
@@ -190,7 +190,7 @@ D[19] = dict(
 
 D[20] = dict(
  tip=("Primeiro QUANDO, depois o verbo: Am Samstag BIN ich Ski gefahren. O verbo fica sempre em 2.º lugar.",
-      "WHEN first, then the verb: Am Samstag BIN ich Ski gefahren. The verb always stays in 2nd place."),
+      "If you start with WHEN, the verb comes next: Am Samstag BIN ich Ski gefahren. The verb is always the 2nd thing."),
  words=[
   ("Wochenende","das","noun","fim de semana","weekend","vórren-ende","VOKH-en-en-duh","Wie war dein Wochenende?","Como foi o teu fim de semana?","How was your weekend?",None,"s Wuchenänd","Wie isch dis Wuchenänd gsi?",None),
   ("gestern","","other","ontem","yesterday","guéstern","GES-tern","Gestern war ich im Kino.","Ontem fui ao cinema.","Yesterday I went to the cinema.",None,"geschter","Geschter bin ich im Kino gsi.",None),
@@ -227,7 +227,7 @@ D[20] = dict(
 
 D[21] = dict(review=[15,16,17,18,19,20],
  tip=("Revisão falada: conta em voz alta o teu dia de ontem, com 5 frases.",
-      "Speaking review: tell yesterday's day out loud, in 5 sentences."),
+      "Speaking review: say 5 sentences about yesterday, out loud."),
  dialog=[
   ("Oma","Hallo Mia! Wie war deine Woche?","Olá Mia! Como foi a tua semana?","Hi Mia! How was your week?"),
   ("Mia","Gut! Am Montag war ich krank.","Boa! Na segunda estive doente.","Good! On Monday I was sick."),
@@ -240,7 +240,7 @@ D[21] = dict(review=[15,16,17,18,19,20],
 
 D[22] = dict(
  tip=("Para o futuro, os alemães usam muitas vezes o PRESENTE + uma palavra de tempo: Morgen spiele ich.",
-      "For the future, Germans often use the PRESENT + a time word: Morgen spiele ich."),
+      "To talk about later, just add a time word: Morgen spiele ich = Tomorrow I'll play."),
  words=[
   ("morgen","","other","amanhã","tomorrow","mórguen","MOR-gen","Morgen habe ich keine Schule.","Amanhã não tenho escola.","Tomorrow I have no school.",None,"morn","Bis morn!",None),
   ("übermorgen","","other","depois de amanhã","the day after tomorrow","über-mórguen","UE-ber-mor-gen","Übermorgen kommt Papa.","Depois de amanhã vem o pai.","Dad is coming the day after tomorrow.",None,"übermorn","Übermorn chunt de Papi.",None),
@@ -277,7 +277,7 @@ D[22] = dict(
 
 D[23] = dict(
  tip=("werden + verbo no FIM = futuro: Ich werde Ski fahren. werden sozinho = tornar-se: Es wird kalt.",
-      "werden + verb at the END = future: Ich werde Ski fahren. werden on its own = to become: Es wird kalt."),
+      "werden + a verb at the END = will: Ich werde Ski fahren = I will go skiing. Es wird kalt = It's getting cold."),
  words=[
   ("werden","","verb","ir (futuro), tornar-se","will, to become","vêrden","VAIR-den","Ich werde Tierärztin.","Vou ser veterinária.","I'm going to be a vet.",
    ["werde","wirst","wird","werden","werdet","werden"],"wärde","Ich wirde Tierärztin.",["wirde","wirsch","wird","wärded","wärded","wärded"]),
@@ -313,7 +313,7 @@ D[23] = dict(
 
 D[24] = dict(
  tip=("einladen é separável: Ich lade dich ein. 🇨🇭 Parabéns em suíço: «Alles Gueti zum Geburi!»",
-      "einladen is separable: Ich lade dich ein. 🇨🇭 Happy birthday in Swiss German: «Alles Gueti zum Geburi!»"),
+      "einladen splits in two: Ich lade dich ein = I invite you. 🇨🇭 Happy birthday in Swiss German: «Alles Gueti zum Geburi!»"),
  words=[
   ("treffen","","verb","encontrar(-se com)","to meet","tréfen","TREF-en","Wir treffen uns um vier.","Encontramo-nos às quatro.","We're meeting at four.",
    ["treffe","triffst","trifft","treffen","trefft","treffen"],"träffe","Mir träffed üs am vieri.",["triff","triffsch","trifft","träffed","träffed","träffed"]),
@@ -352,7 +352,7 @@ D[24] = dict(
 
 D[25] = dict(
  tip=("anrufen é separável, como aufstehen: Ich rufe dich an.",
-      "anrufen is separable, like aufstehen: Ich rufe dich an."),
+      "anrufen splits in two, like aufstehen: Ich rufe dich an = I'll call you."),
  words=[
   ("anrufen","","verb","telefonar, ligar","to call (phone)","án-rúfen","AN-roo-fen","Ich rufe dich später an.","Ligo-te mais tarde.","I'll call you later.",
    ["rufe an","rufst an","ruft an","rufen an","ruft an","rufen an"],"aalüüte","Ich lüüt dir spöter aa.",["lüüt aa","lüütsch aa","lüütet aa","lüüted aa","lüüted aa","lüüted aa"]),
@@ -390,7 +390,7 @@ D[25] = dict(
 
 D[26] = dict(
  tip=("O tempo diz-se sempre com «es»: es schneit, es regnet, es ist kalt.",
-      "Weather always uses «es»: es schneit, es regnet, es ist kalt."),
+      "For weather, start with «es»: es schneit = it's snowing, es regnet = it's raining."),
  words=[
   ("Schnee","der","noun","neve","snow","chnê","shnay","Der Schnee ist weiss.","A neve é branca.","The snow is white.",None,"de Schnee","De Schnee isch wiiss.",None),
   ("Regen","der","noun","chuva","rain","rêguen","RAY-gen","Ich mag den Regen nicht.","Não gosto da chuva.","I don't like the rain.",None,"de Räge","Ich mag de Räge nöd.",None),
@@ -427,9 +427,9 @@ D[26] = dict(
 
 D[27] = dict(
  tip=("fahren muda a vogal: du fährst, er fährt. 🇨🇭 Bilhete na Suíça = «Billett».",
-      "fahren changes its vowel: du fährst, er fährt. 🇨🇭 A ticket in Switzerland = «Billett»."),
+      "fahren changes a little: du fährst, er fährt. 🇨🇭 A ticket in Switzerland is a «Billett»."),
  words=[
-  ("fahren","","verb","ir (de carro, comboio…), conduzir","to go (by vehicle), to drive","fáren","FAH-ren","Ich fahre mit dem Bus.","Vou de autocarro.","I go by bus.",
+  ("fahren","","verb","ir (de carro, comboio…), conduzir","to go (by car, bus, train)","fáren","FAH-ren","Ich fahre mit dem Bus.","Vou de autocarro.","I go by bus.",
    ["fahre","fährst","fährt","fahren","fahrt","fahren"],"fahre","Ich fahr mit em Bus.",["fahr","fahrsch","fahrt","fahred","fahred","fahred"]),
   ("warten","","verb","esperar","to wait","várten","VAR-ten","Wir warten auf den Bus.","Esperamos pelo autocarro.","We're waiting for the bus.",
    ["warte","wartest","wartet","warten","wartet","warten"],"warte","Mir warted uf de Bus.",["wart","wartisch","wartet","warted","warted","warted"]),
@@ -467,7 +467,7 @@ D[27] = dict(
 
 D[28] = dict(
  tip=("sehen e laufen mudam a vogal: du siehst, er sieht · du läufst, er läuft.",
-      "sehen and laufen change their vowel: du siehst, er sieht · du läufst, er läuft."),
+      "sehen and laufen change a little: du siehst, er sieht · du läufst, er läuft."),
  words=[
   ("sehen","","verb","ver","to see","zêen","ZAY-en","Ich sehe eine Kuh.","Vejo uma vaca.","I see a cow.",
    ["sehe","siehst","sieht","sehen","seht","sehen"],"gseh","Ich gseh e Chue.",None),
@@ -506,11 +506,11 @@ D[28] = dict(
 
 D[29] = dict(
  tip=("🇨🇭 Suíço falado: não há «ß», não há war/hatte («Ich bi gsi»), e o «ch» soa forte, da garganta. Na escola e nos textos usa-se o alemão padrão.",
-      "🇨🇭 Spoken Swiss German: no «ß», no war/hatte («Ich bi gsi»), and «ch» is a strong throaty sound. Schools and texts use Standard German."),
+      "🇨🇭 Swiss German sounds different: people say «Ich bi gsi» (I was), and «ch» is a rough sound in your throat. At school, people write normal German."),
  words=[
-  ("Grüezi","","other","olá, bom dia (formal, suíço)","hello (formal, Swiss)","grú-etsi","GRUE-et-see","Grüezi mitenand!","Olá a todos!","Hello everyone!",None,"Grüezi","Grüezi mitenand!",None),
+  ("Grüezi","","other","olá, bom dia (formal, suíço)","hello (Swiss, polite)","grú-etsi","GRUE-et-see","Grüezi mitenand!","Olá a todos!","Hello everyone!",None,"Grüezi","Grüezi mitenand!",None),
   ("Merci vilmal","","other","muito obrigada (suíço)","thanks a lot (Swiss)","mérsi fílmal","MER-see FEEL-mahl","Merci vilmal für d Hilf!","Muito obrigada pela ajuda!","Thanks a lot for the help!",None,"Merci vilmal","Merci vilmal!",None),
-  ("Uf Widerluege","","other","adeus (formal, suíço)","goodbye (formal, Swiss)","uf víder-lú-egue","oof VEE-der-loo-eh-geh","Uf Widerluege, bis morn!","Adeus, até amanhã!","Goodbye, see you tomorrow!",None,"Uf Widerluege","Uf Widerluege!",None),
+  ("Uf Widerluege","","other","adeus (formal, suíço)","goodbye (Swiss, polite)","uf víder-lú-egue","oof VEE-der-loo-eh-geh","Uf Widerluege, bis morn!","Adeus, até amanhã!","Goodbye, see you tomorrow!",None,"Uf Widerluege","Uf Widerluege!",None),
  ],
  frases=[
   ("Guten Tag!","Bom dia!","Hello!","Grüezi!"),
@@ -543,7 +543,7 @@ D[29] = dict(
 
 D[30] = dict(review=list(range(4,30)),
  tip=("Teste final falado: responde a cada pergunta do diálogo com as TUAS frases — passado, presente e futuro.",
-      "Final speaking test: answer each question in the dialogue with YOUR own sentences — past, present and future."),
+      "Final speaking test: answer each question with YOUR own sentences, about yesterday, today and tomorrow."),
  dialog=[
   ("Lehrerin","Erzähl mal! Was hast du gestern gemacht?","Conta lá! O que fizeste ontem?","Tell me! What did you do yesterday?"),
   ("Mia","Gestern bin ich Schlitten gefahren. Es war super!","Ontem andei de trenó. Foi ótimo!","Yesterday I went sledging. It was great!"),

@@ -3,7 +3,7 @@ D = {}
 
 D[4] = dict(
  tip=("Verbos separáveis: aufstehen → Ich stehe … auf. O «auf» vai para o fim da frase.",
-      "Separable verbs: aufstehen → Ich stehe … auf. The «auf» goes to the end of the sentence."),
+      "Some verbs split in two: aufstehen → Ich stehe … auf. The «auf» jumps to the end!"),
  words=[
   ("aufstehen","","verb","levantar-se","to get up","áuf-chtêen","OWF-shtay-en","Ich stehe um sieben Uhr auf.","Levanto-me às sete.","I get up at seven.",
    ["stehe auf","stehst auf","steht auf","stehen auf","steht auf","stehen auf"],"ufstah","Ich stah am sibni uf.",["stah uf","staasch uf","staht uf","stönd uf","stönd uf","stönd uf"]),
@@ -43,7 +43,7 @@ D[4] = dict(
 
 D[5] = dict(
  tip=("«Ich möchte…» = queria… (forma educada). É a frase mais útil no café e nas lojas.",
-      "«Ich möchte…» = I would like… (polite). The most useful phrase in cafés and shops."),
+      "«Ich möchte…» = I would like… It's the polite way to ask for things."),
  words=[
   ("essen","","verb","comer","to eat","éssen","ESS-en","Ich esse einen Apfel.","Como uma maçã.","I'm eating an apple.",
    ["esse","isst","isst","essen","esst","essen"],"ässe","Mir ässed am zwölfi.",["iss","issisch","isst","ässed","ässed","ässed"]),
@@ -83,7 +83,7 @@ D[5] = dict(
 
 D[6] = dict(
  tip=("Na Suíça paga-se em francos (CHF): «zehn Franken fünfzig» = 10,50.",
-      "In Switzerland you pay in francs (CHF): «zehn Franken fünfzig» = 10.50."),
+      "In Switzerland money is francs (CHF): «zehn Franken fünfzig» = 10.50."),
  words=[
   ("kaufen","","verb","comprar","to buy","káufen","KOW-fen","Ich kaufe Milch und Brot.","Compro leite e pão.","I buy milk and bread.",
    ["kaufe","kaufst","kauft","kaufen","kauft","kaufen"],"chaufe","Ich chauf es Brot.",["chauf","chaufsch","chauft","chaufed","chaufed","chaufed"]),
@@ -122,11 +122,11 @@ D[6] = dict(
 
 D[7] = dict(
  tip=("können / müssen + verbo no FIM da frase: Ich muss jetzt gehen.",
-      "können / müssen + verb at the END of the sentence: Ich muss jetzt gehen."),
+      "With können or müssen, the other verb jumps to the END: Ich muss jetzt gehen."),
  words=[
-  ("können","","verb","poder, saber (fazer)","can, to be able to","kœnen","KURN-en","Kannst du mir helfen?","Podes ajudar-me?","Can you help me?",
+  ("können","","verb","poder, saber (fazer)","can","kœnen","KURN-en","Kannst du mir helfen?","Podes ajudar-me?","Can you help me?",
    ["kann","kannst","kann","können","könnt","können"],"chönne","Chasch mir hälfe?",["cha","chasch","cha","chönd","chönd","chönd"]),
-  ("müssen","","verb","ter de, dever","must, to have to","müssen","MUESS-en","Ich muss jetzt gehen.","Tenho de ir agora.","I have to go now.",
+  ("müssen","","verb","ter de, dever","have to, must","müssen","MUESS-en","Ich muss jetzt gehen.","Tenho de ir agora.","I have to go now.",
    ["muss","musst","muss","müssen","müsst","müssen"],"müesse","Ich mues jetzt gaa.",["mues","muesch","mues","müend","müend","müend"]),
  ],
  frases=[
@@ -173,11 +173,11 @@ D[8] = dict(review=[4,5,6,7],
 
 D[9] = dict(
  tip=("du = amigos, crianças, família · Sie = adultos que não conheces (formal).",
-      "du = friends, children, family · Sie = adults you don't know (formal)."),
+      "Say du to friends, children and family. Say Sie to grown-ups you don't know."),
  words=[
   ("heissen","","verb","chamar-se","to be called","háissen","HICE-en","Ich heisse Mia.","Chamo-me Mia.","My name is Mia.",
    ["heisse","heisst","heisst","heissen","heisst","heissen"],"heisse","Ich heisse Mia.",["heisse","heissisch","heisst","heissed","heissed","heissed"]),
-  ("wohnen","","verb","morar, viver","to live (somewhere)","vônen","VOH-nen","Ich wohne in Lissabon.","Moro em Lisboa.","I live in Lisbon.",
+  ("wohnen","","verb","morar, viver","to live (in a place)","vônen","VOH-nen","Ich wohne in Lissabon.","Moro em Lisboa.","I live in Lisbon.",
    ["wohne","wohnst","wohnt","wohnen","wohnt","wohnen"],"wohne","Ich wohne z Züri.",["wohne","wohnsch","wohnt","wohned","wohned","wohned"]),
   ("Familie","die","noun","família","family","famílie","fa-MEE-lee-uh","Meine Familie ist gross.","A minha família é grande.","My family is big.",None,"d Familie","Mini Familie isch gross.",None),
  ],
@@ -212,7 +212,7 @@ D[9] = dict(
 
 D[10] = dict(
  tip=("gern + verbo = gostar de fazer: Ich spiele gern. (gosto de brincar)",
-      "gern + verb = to like doing something: Ich spiele gern. (I like playing)"),
+      "Add gern to say you like doing something: Ich spiele gern = I like playing."),
  words=[
   ("spielen","","verb","brincar, jogar","to play","chpílen","SHPEE-len","Wir spielen im Park.","Brincamos no parque.","We play in the park.",
    ["spiele","spielst","spielt","spielen","spielt","spielen"],"spile","Mir spiled dusse.",["spil","spilsch","spilt","spiled","spiled","spiled"]),
@@ -250,7 +250,7 @@ D[10] = dict(
 
 D[11] = dict(
  tip=("lesen muda a vogal: ich lese, du liest, er liest.",
-      "lesen changes its vowel: ich lese, du liest, er liest."),
+      "lesen changes a little: ich lese, but du liest, er liest."),
  words=[
   ("lernen","","verb","aprender, estudar","to learn, to study","lérnen","LAIR-nen","Ich lerne Deutsch.","Aprendo alemão.","I'm learning German.",
    ["lerne","lernst","lernt","lernen","lernt","lernen"],"lerne","Ich lern Dütsch.",["lern","lernsch","lernt","lerned","lerned","lerned"]),
@@ -290,7 +290,7 @@ D[11] = dict(
 
 D[12] = dict(
  tip=("ins Bett = para a cama (movimento) · im Bett = na cama.",
-      "ins Bett = to bed (movement) · im Bett = in bed."),
+      "ins Bett = going to bed · im Bett = already in bed."),
  words=[
   ("schlafen","","verb","dormir","to sleep","chláfen","SHLAH-fen","Das Baby schläft.","O bebé está a dormir.","The baby is sleeping.",
    ["schlafe","schläfst","schläft","schlafen","schlaft","schlafen"],"schlafe","Ich schlaf guet.",["schlaf","schlafsch","schlaft","schlafed","schlafed","schlafed"]),
@@ -329,7 +329,7 @@ D[12] = dict(
 
 D[13] = dict(
  tip=("Mein Kopf tut weh (uma coisa) · Meine Füsse tun weh (várias).",
-      "Mein Kopf tut weh (one thing) · Meine Füsse tun weh (more than one)."),
+      "Mein Kopf tut weh = my head hurts (one thing) · Meine Füsse tun weh = my feet hurt (two or more)."),
  words=[
   ("wehtun","","verb","doer","to hurt","vê-tun","VAY-toon","Mein Bauch tut weh.","Dói-me a barriga.","My tummy hurts.",
    ["tue weh","tust weh","tut weh","tun weh","tut weh","tun weh"],"weh tue","Min Buuch tuet weh.",None),
