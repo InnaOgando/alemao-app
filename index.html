@@ -234,7 +234,8 @@ document.getElementById("loginForm").addEventListener("submit", async e=>{
   function onSnapshot(c, cb, err){ (subs[c]=subs[c]||[]).push(cb); fetchColl(c).then(r=>cb(snap(r))).catch(e=>err&&err(e)); return ()=>{}; }
   async function setDoc(c, id, d){
     if(c==="progress"){
-      if(d.done){ const {error} = await sb.rpc("lang_complete_day",{p_course:COURSE, p_day:d.day}); if(error) throw error; await refresh("lessons"); }
+      if(d.done){ const {data:nextDay, error} = await sb.rpc("lang_complete_day",{p_course:COURSE, p_day:d.day}); if(error) throw error; await refresh("lessons");
+        if(nextDay){ window.__tutor("lesson",{day:nextDay}).then(()=>refresh("lessons")).catch(()=>{}); } }
       else if(d.score){ const {error} = await sb.rpc("lang_save_score",{p_course:COURSE, p_day:d.day, p_score:String(d.score)}); if(error) throw error; }
       return refresh("progress");
     }
@@ -261,6 +262,11 @@ document.getElementById("loginForm").addEventListener("submit", async e=>{
   window.__login = async (email)=>{
     const {error} = await sb.auth.signInWithOtp({email, options:{emailRedirectTo: location.origin + location.pathname}});
     return error ? error.message : null;
+  };
+  window.__tutor = async (action, payload={})=>{
+    const {data, error} = await sb.functions.invoke("tutor",{body:{action, course:COURSE, ...payload}});
+    if(error){ let code="server"; try{ const b = await error.context.json(); code = b.error||code; }catch(_){}; const e=new Error(code); e.code=code; throw e; }
+    return data;
   };
   window.__logout = async ()=>{ await sb.auth.signOut(); location.reload(); };
 })();
@@ -696,7 +702,8 @@ function renderOuvir(days, key){
 
 /* ---------- tutor: answer log, spaced review (Treino), AI teacher ---------- */
 let srs = {}, attempts = [], tutorDoc = null, sampleFn = null;
-window.claude?.use?.("sample").then(s=>{ sampleFn = s || null; if(tab==="treino") render(); }).catch(()=>{});
+sampleFn = typeof window.__tutor==="function" ? {} : null;
+const tutorErrMsg = e => e && e.code==="not_in_plan" ? "O professor IA faz parte do plano Pro." : e && e.code==="daily_limit" ? "Chegaste ao limite de hoje. Volta amanhã!" : "Não consegui falar com o professor agora. Tenta outra vez.";
 const hashId = s => { let h=5381; for(const c of String(s)) h=((h<<5)+h+c.charCodeAt(0))|0; return "k"+(h>>>0).toString(36); };
 const todayStr = () => new Date().toLocaleDateString("sv-SE");
 const addDays = n => { const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); };
@@ -762,37 +769,23 @@ function knownVocab(){ const ws = lessons.flatMap(l=>(l.words||[]).map(w=>`${ful
 async function askTutor(){
   if(!sampleFn || tutorBusy) return;
   tutorBusy = true; tutorErr = ""; render();
-  const wrong = attempts.filter(a=>!a.ok).slice(0,25).map(a=>`PT: ${a.pt} | certo: ${a.de} | ela escreveu: ${a.given}`).join("\n") || "(ainda sem erros registados)";
-  const weak = dueItems().slice(0,10).map(r=>r.de).join(" / ");
-  const prompt = `És o professor de alemão da Inna (nível A1, aprende para viver e trabalhar em St. Moritz, Suíça). Explicações SEMPRE em português de Portugal, curtas e claras. Alemão padrão com ortografia suíça (ss, nunca ß).
-Vocabulário que ela já estudou: ${knownVocab()}.
-Erros recentes dela:
-${wrong}
-Frases ainda fracas: ${weak||"-"}.
-Tarefa: 1) Analisa os erros e agrupa-os por tipo (ex.: conjugação, ordem das palavras, artigo, maiúsculas, vocabulário). Para cada tipo, explica a regra numa frase simples com um exemplo. 2) Cria 8 frases NOVAS para ela traduzir de português para alemão, que treinem exatamente esses pontos fracos, misturando verbos e palavras de dias diferentes (incluindo os mais antigos). Usa sobretudo vocabulário que ela já conhece; no máximo 1 palavra nova por frase. Frases de 3 a 8 palavras, úteis no dia a dia.
-Responde APENAS com JSON válido neste formato:
-{"resumo":"1-2 frases de encorajamento e o ponto principal a melhorar","erros":[{"tipo":"...","regra":"...","exemplo":"..."}],"exercicios":[{"pt":"...","de":"...","alt":["outra tradução certa, se houver"],"foco":"o que treina","novas":{"palavra":"tradução"}}]}`;
   try{
-    let out;
-    if(typeof sampleFn.json==="function") out = await sampleFn.json(prompt,{modelTier:"default"});
-    else { const r = await sampleFn(prompt,{modelTier:"default"}); const t=r.text||""; out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}")+1)); }
+    const out = await window.__tutor("analyze");
     if(!out || !Array.isArray(out.exercicios)) throw new Error("bad");
     tutorDoc = {...out, ts:new Date().toISOString()};
-    db?.collection("tutor").doc("latest").set(tutorDoc).catch(()=>{});
     tx = {deck: out.exercicios.map(e=>({pt:e.pt, de:sw(e.de), alt:(e.alt||[]).map(sw), foco:e.foco||"", novas:e.novas||{}, kind:"frase", src:"prof"})), i:0, score:0, answered:false};
-  }catch(e){ tutorErr = e && e.code==="rate_limited" ? "O professor está ocupado. Tenta daqui a pouco." : e && e.code==="not_granted" ? "Para usar o professor, aceita o pedido de permissão da app." : "Não consegui falar com o professor agora. Tenta outra vez."; }
+  }catch(e){ tutorErr = tutorErrMsg(e); }
   tutorBusy = false; render();
 }
 async function askIsRight(pt, expected, given, fbEl){
   if(!sampleFn) return; fbEl.insertAdjacentHTML("beforeend", `<div class="pron" data-ai-wait>🧑‍🏫 a verificar…</div>`);
   try{
-    const prompt = `Professor de alemão (aluna A1, explica em português de Portugal, 1-2 frases). Frase em português: "${pt}". Tradução de referência: "${expected}". A aluna escreveu: "${given}". A tradução dela está correta (aceita variações naturais e ordem alternativa válida; ignora maiúsculas e pontuação)? Responde APENAS JSON: {"certa":true|false,"explicacao":"..."}`;
-    let out; if(typeof sampleFn.json==="function") out = await sampleFn.json(prompt,{modelTier:"quick"}); else { const r=await sampleFn(prompt,{modelTier:"quick"}); const t=r.text||""; out=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1)); }
+    const out = await window.__tutor("check",{pt, expected, given});
     fbEl.querySelector("[data-ai-wait]")?.remove();
     const d = document.createElement("div"); d.className="tip"; d.style.marginTop="8px";
     d.textContent = (out.certa?"✅ ":"❌ ")+"Professor: "+(out.explicacao||""); fbEl.appendChild(d);
     return !!out.certa;
-  }catch(e){ fbEl.querySelector("[data-ai-wait]")?.remove(); fbEl.insertAdjacentHTML("beforeend",`<div class="pron">Não consegui verificar agora.</div>`); return false; }
+  }catch(e){ fbEl.querySelector("[data-ai-wait]")?.remove(); const d=document.createElement("div"); d.className="pron"; d.textContent=tutorErrMsg(e); fbEl.appendChild(d); return false; }
 }
 function renderTutorBox(){
   if(!sampleFn) return `<div class="box"><b>🧑‍🏫 Professor</b><p class="pron" style="margin:6px 0 0">O professor IA chega em breve. Até lá, o Treino já mistura os teus erros com frases dos dias anteriores.</p></div>`;
@@ -883,7 +876,14 @@ document.addEventListener("click", e=>{
   const [g,x] = JSON.parse(b.dataset.why);
   const items = explainError(g,x);
   const d = document.createElement("div"); d.className="whybox tip"; d.style.marginTop="10px"; d.style.textAlign="left";
-  d.innerHTML = items.map(it=>`<div style="margin-bottom:8px"><b>💡 ${it.t}</b><div style="margin-top:4px">${it.h}</div></div>`).join("");
+  d.innerHTML = items.map(it=>`<div style="margin-bottom:8px"><b>💡 ${it.t}</b><div style="margin-top:4px">${it.h}</div></div>`).join("")
+    + (typeof window.__tutor==="function" ? `<button class="btn ghost" type="button" data-aiexp="1" style="flex:none;padding:8px 14px;min-height:40px">🧑‍🏫 Explicar melhor (professor IA)</button>` : "");
+  d.querySelector("[data-aiexp]")?.addEventListener("click", async ev=>{
+    ev.stopPropagation(); const btn=ev.currentTarget; btn.disabled=true; btn.textContent="🧑‍🏫 a pensar…";
+    const ptEl = b.closest(".pron, #qzFb, #trFb, #dtFb");
+    try{ const out = await window.__tutor("explain",{pt:"", expected:x, given:g}); const t=document.createElement("div"); t.style.marginTop="8px"; t.textContent="🧑‍🏫 "+(out.explicacao||""); btn.replaceWith(t); }
+    catch(e2){ btn.textContent = tutorErrMsg(e2); }
+  });
   b.insertAdjacentElement("afterend", d);
 }, true);
 
