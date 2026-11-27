@@ -3,7 +3,7 @@
 App web (PWA) para aprender alemão (com formas suíças) a partir do português.
 
 - **App:** `index.html` (HTML + JS, sem build). Publicada na Cloudflare Pages a partir deste repositório.
-- **Contas e dados:** Supabase (projeto «Being Again»), tabelas `lang_*` com Row Level Security: cada pessoa só vê os seus dados.
+- **Contas e dados:** Supabase (projeto «alemao-app»), tabelas `lang_*` com Row Level Security: cada pessoa só vê os seus dados.
 - **Lições:** o curso base está em `lang_course_lessons`. Ao concluir um dia, a função `lang_complete_day` desbloqueia o dia seguinte na conta da pessoa (`lang_user_lessons`).
 
 ## Fases
