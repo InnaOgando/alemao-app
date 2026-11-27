@@ -48,8 +48,8 @@ async function ask(system: string, user: string): Promise<Record<string, unknown
   return JSON.parse(data.choices?.[0]?.message?.content || "{}");
 }
 
-const TEACHER_EN = `You are the German teacher of a learner whose language is English (level A1). The goal is to live and work in German-speaking Switzerland. ALWAYS explain in simple English, short and clear, with 1 example. Standard German with Swiss spelling (always "ss", never "ß"). Wherever the format below says "português"/"pt", use ENGLISH instead (the "pt" fields hold the English translation). Reply ONLY with valid JSON.`;
-const TEACHER = `És o professor de alemão de um aluno que fala português de Portugal (nível A1). O objetivo é viver e trabalhar na Suíça alemã. Explicações SEMPRE em português de Portugal, curtas, claras, com 1 exemplo. Alemão padrão com ortografia suíça (sempre "ss", nunca "ß"). Responde APENAS com JSON válido.`;
+const TEACHER_EN = `You are the German teacher of a learner whose language is English (level A1). The goal is to live and work in German-speaking Switzerland. ALWAYS explain in simple English, short and clear, with 1 example. Standard German with Swiss spelling (always "ss", never "ß"). Wherever the format below says "português"/"pt", use ENGLISH instead (the "pt" fields hold the English translation). Explanations must be written ENTIRELY in English: never use German words inside the explanation sentence (write "not", never "nicht"; write "and", never "und"). German appears ONLY inside the example sentences or the words being corrected, and always in «quotes». Reply ONLY with valid JSON.`;
+const TEACHER = `És o professor de alemão de um aluno que fala português de Portugal (nível A1). O objetivo é viver e trabalhar na Suíça alemã. Explicações SEMPRE em português de Portugal, curtas, claras, com 1 exemplo. Alemão padrão com ortografia suíça (sempre "ss", nunca "ß"). As explicações são escritas TODAS em português: nunca uses palavras alemãs na frase da explicação (escreve "e não", nunca "e nicht"; "e", nunca "und"). O alemão só aparece nos exemplos ou nas palavras corrigidas, sempre entre «aspas». Responde APENAS com JSON válido.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -101,8 +101,10 @@ ${action === "check"
       const out = await ask(SYS, `Vocabulário que o aluno já estudou: ${vocab}.
 Erros recentes:
 ${errors}
-Tarefa: 1) agrupa os erros por tipo (ex.: artigos/género, conjugação, pronomes, ordem das palavras, ortografia) e explica a regra de cada tipo numa frase simples com um exemplo; 2) cria 8 frases NOVAS para traduzir de português para alemão que treinem esses pontos fracos, misturando verbos e palavras de dias diferentes (incluindo os mais antigos), sobretudo com vocabulário conhecido e no máximo 1 palavra nova por frase; 3-8 palavras por frase.
-JSON: {"resumo":"1-2 frases","erros":[{"tipo":"","regra":"","exemplo":""}],"exercicios":[{"pt":"","de":"","alt":[],"foco":"","novas":{}}]}`);
+Tarefa: 1) agrupa os erros por tipo (ex.: artigos/género, conjugação, pronomes, ordem das palavras, ortografia) e explica a regra de cada tipo numa frase simples com um exemplo; 2) cria 8 frases NOVAS para traduzir de português para alemão que treinem esses pontos fracos, misturando verbos e palavras de dias diferentes (incluindo os mais antigos), usando quase só o vocabulário conhecido acima e no máximo 1 palavra nova por frase; 3-8 palavras por frase.
+Em "novas" põe OBRIGATORIAMENTE cada palavra alemã da frase que NÃO está no vocabulário conhecido (nomes com artigo, ex.: {"die Katze":"gato"}); se não houver, {}.
+Em "gloss" traduz CADA palavra alemã da frase (chave em minúsculas).
+JSON: {"resumo":"1-2 frases","erros":[{"tipo":"","regra":"","exemplo":""}],"exercicios":[{"pt":"","de":"","alt":[],"foco":"","novas":{},"gloss":{}}]}`);
       await admin.from("lang_tutor").insert({ user_id: user.id, course_id: course, data: out });
       return json(out);
     }
@@ -119,7 +121,7 @@ Erros recentes do aluno:
 ${errors}
 Cria a parte personalizada desta lição:
 - "nota": 2-3 frases do professor: o que correu bem, o principal padrão de erro com a regra explicada e 1 exemplo (se não houver erros, o que observar nesta lição);
-- "reforco": 5 frases NOVAS que treinam exatamente os erros do aluno, com vocabulário antigo;
+- "reforco": 5 frases NOVAS que treinam exatamente os erros do aluno, SÓ com vocabulário já estudado (sem palavras novas);
 - "cards": 5 frases NOVAS para traduzir PT→DE que misturam as palavras desta lição com palavras e verbos de pelo menos 3 dias anteriores.
 Em cada frase, "gloss" traduz CADA palavra alemã (chave em minúsculas) para português. "form" é a forma do verbo exatamente como aparece em "de".
 JSON: {"nota":"","reforco":[{"de":"","pt":"","verb":"","form":"","gloss":{}}],"cards":[{"de":"","pt":"","gloss":{}}]}`);
