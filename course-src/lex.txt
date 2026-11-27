@@ -1,0 +1,547 @@
+abend:noite (fim de tarde)|evening
+aber:mas|but
+acht:oito|eight
+akku:bateria|battery
+alle:todos|all
+alles:tudo|everything
+alt:velho; (anos de) idade|old
+am:no / na / de|on the / at the
+an:em, a; (parte de anrufen/anziehen)|at, on; (part of anrufen/anziehen)
+angst:medo|fear
+anrufen:telefonar|to call
+apfel:maçã|apple
+appetit:apetite|appetite
+april:abril|April
+arbeit:trabalho|work
+arbeite:trabalho|work
+arbeiten:trabalhar|to work
+arbeitet:trabalha|works
+arzt:médico|doctor
+auch:também|also, too
+auf:em cima; (parte de aufstehen)|on; (part of aufstehen)
+aufgestanden:levantado (aufstehen)|got up (aufstehen)
+aus:de; (parte de aussteigen)|from; out
+ausflug:passeio|trip
+aussteigen:sair (do transporte)|to get off
+auto:carro|car
+baby:bebé|baby
+bad:casa de banho; banho|bathroom; bath
+bald:em breve|soon
+bauch:barriga|tummy
+bauen:construir, fazer|to build
+beeil:despacha(-te)|hurry
+beginnt:começa|starts
+bei:em casa de, junto de|at (someone's place)
+bein:perna|leg
+berge:montanhas|mountains
+bergen:montanhas|mountains
+besserung:melhoras|recovery
+besuche:visito|visit
+besuchen:visitar|to visit
+besucht:visitado|visited
+bett:cama|bed
+bin:sou / estou|am
+bis:até|until, to
+bisschen:pouco|bit
+bist:és / estás|are
+bitte:por favor|please
+blau:azul|blue
+bleibe:fico|stay
+bleistift:lápis|pencil
+brauche:preciso|need
+brauchen:precisar / precisamos|to need
+brauchst:precisas|need
+brief:carta|letter
+bringe:trago, levo|bring
+bringst:trazes|bring
+brot:pão|bread
+bruder:irmão|brother
+brötchen:pãozinho|bread roll
+buch:livro|book
+bus:autocarro|bus
+chur:Chur (cidade)|Chur (town)
+d:a (suíço)|the (Swiss)
+da:ali, aqui|there, here
+danke:obrigada|thank you
+dann:então|then
+darf:posso, pode|may
+darf's:pode ser (suíço)|may it be (Swiss)
+das:o / a; isto, isso|the; this, that
+dein:teu|your
+deine:tua, teus|your
+deinen:teu|your
+dem:o / a (dativo)|the
+den:o (objeto)|the
+der:o|the
+deutsch:alemão|German
+dialekt:dialeto|dialect
+dich:te|you
+die:a / os / as|the
+diese:esta|this
+dir:te, a ti|to you
+dran:a vez (de)|turn
+draussen:lá fora|outside
+drei:três|three
+drü:três (suíço)|three (Swiss)
+du:tu|you
+dunkel:escuro|dark
+dunkeln:escuro|dark
+durst:sede|thirst
+dusche:tomo duche|shower
+duschen:tomar duche|to shower
+duscht:toma duche|showers
+e:um / uma (suíço)|a (Swiss)
+ein:um / uma|a
+eine:uma|a
+einen:um (objeto)|a
+einkaufen:fazer compras|to go shopping
+einladung:convite|invitation
+eins:um|one
+eis:gelado|ice cream
+englisch:inglês|English
+entschuldigung:desculpe|excuse me
+er:ele|he
+erzähl:conta|tell
+es:isto; (sujeito do tempo)|it
+esse:como|eat
+essen:comer; comida|to eat; food
+euer:vosso|your
+fahre:vou (de veículo)|go (by vehicle)
+fahren:ir (de veículo)|to go (by vehicle)
+fahrkarte:bilhete|ticket
+fair:justo|fair
+familie:família|family
+fehlt:falta|is missing
+fertig:pronta, acabado|finished, ready
+fieber:febre|fever
+film:filme|film
+finde:acho|think, find
+findest:achas|think, find
+fleisch:carne|meat
+frage:pergunta|question
+franke:francos (suíço)|francs (Swiss)
+franken:francos|francs
+freund:amigo|friend
+freunde:amigos|friends
+freundin:amiga|friend (girl)
+freut:alegra|pleases
+friere:tenho frio|am freezing
+früh:cedo|early
+frühstück:pequeno-almoço|breakfast
+fuss:pé|foot
+fussball:futebol|football
+fährst:vais (de veículo)|go (by vehicle)
+fährt:vai, parte|goes, leaves
+fünf:cinco|five
+für:para, por|for
+fürs:para o|for the
+füsse:pés|feet
+füttere:dou de comer|feed
+ganzen:inteiro|whole
+geblieben:ficado (bleiben)|stayed
+geburtstag:aniversário|birthday
+gefahren:ido (fahren)|gone (fahren)
+gefunden:encontrado (finden)|found
+gefällt:agrada|pleases
+gegangen:ido (gehen)|gone (gehen)
+gegessen:comido|eaten
+gehe:vou|go
+gehen:ir; vamos|to go
+geht:vai; está (como estás)|goes; is
+gehört:ouvido (hören)|heard
+gekauft:comprado|bought
+gekommen:vindo|come
+gelacht:rido (lachen)|laughed
+geld:dinheiro|money
+gelernt:aprendido|learned
+gelesen:lido|read
+gemacht:feito|done, made
+gemalt:pintado|painted
+genug:suficiente|enough
+geputzt:limpo, arrumado|cleaned
+geregnet:chovido|rained
+gern:com gosto|gladly
+gerne:com prazer|gladly
+geschenk:presente|present
+geschichte:história|story
+geschlafen:dormido|slept
+geschrieben:escrito|written
+gesehen:visto|seen
+gespielt:brincado, jogado|played
+gestern:ontem|yesterday
+gesungen:cantado|sung
+getrunken:bebido|drunk
+gewesen:estado (sein)|been
+gewinnt:ganha|wins
+gibt:há|there is
+gleich:já|right away
+glocken:sinos|bells
+gross:grande|big
+grüezi:olá (suíço)|hello (Swiss)
+gut:bem, bom|good, well
+gute:boa|good
+guten:bom|good
+gärn:com prazer (suíço)|gladly (Swiss)
+haare:cabelo|hair
+habe:tenho|have
+haben:ter; têm|to have
+habt:tendes|have
+hallo:olá|hello
+haltestelle:paragem|bus stop
+handschuhe:luvas|gloves
+handy:telemóvel|mobile phone
+hast:tens|have
+hat:tem|has
+hatte:tinha|had
+hatten:tínhamos|had
+hattest:tinhas|had
+hausaufgaben:trabalhos de casa|homework
+hause:casa|home
+haustier:animal de estimação|pet
+heiss:quente|hot
+heisse:chamo-me|am called
+heissen:chamar-se|to be called
+heisst:chama-se; quer dizer|is called; means
+helfen:ajudar|to help
+heute:hoje|today
+hier:aqui|here
+hilf:ajuda (suíço)|help (Swiss)
+hilfe:ajuda|help
+hingefallen:caído|fallen
+hochdeutsch:alemão padrão|Standard German
+hund:cão|dog
+hunden:cães|dogs
+hunger:fome|hunger
+husten:tosse|cough
+hände:mãos|hands
+höre:ouço|hear
+hören:ouvir|to hear
+hörst:ouves|hear
+ich:eu|I
+ihr:vocês|you (all)
+ihrer:dela|her
+im:no / na|in the
+in:em, para|in, into
+ins:para o|into the
+isst:comes / come|eat / eats
+ist:é / está|is
+ja:sim|yes
+jacke:casaco|jacket
+jahre:anos|years
+jeden:todos os|every
+jetzt:agora|now
+kaffee:café|coffee
+kalt:frio|cold
+kalte:frios|cold
+kann:posso / pode|can
+kannst:podes|can
+karte:cartão|card
+kasse:caixa|checkout
+katze:gata, gato|cat
+katzen:gatos|cats
+kaufe:compro|buy
+kaufst:compras|buy
+kauft:compra|buys
+kein:nenhum, não|no
+keine:nenhuma, não|no
+keinen:nenhum, não|no
+kinder:crianças|children
+kino:cinema|cinema
+kleid:vestido|dress
+klein:pequeno|small
+komm:vem, anda|come
+komme:venho|come
+kommen:vir|to come
+kommst:vens|come
+kommt:vem|comes
+kopf:cabeça|head
+kostet:custa|costs
+krank:doente|sick
+kuchen:bolo|cake
+kuh:vaca|cow
+kurz:curto|short
+käse:queijo|cheese
+können:poder|can
+kühe:vacas|cows
+lade:convido|invite
+laden:loja|shop
+lange:muito tempo|long
+langsam:devagar|slowly
+lara:Lara (nome)|Lara (name)
+laufen:correr, andar|to run, to walk
+lecker:delicioso|delicious
+leer:vazio|empty
+lehrerin:professora|teacher
+leider:infelizmente|unfortunately
+leo:Leo (nome)|Leo (name)
+lerne:aprendo|learn
+lernen:aprender|to learn
+lernst:aprendes|learn
+lese:leio|read
+leute:pessoas|people
+licht:luz|light
+lieber:antes, preferir|rather
+lieblingsessen:comida preferida|favourite food
+lieblingsfach:disciplina preferida|favourite subject
+lieblingsfarbe:cor preferida|favourite colour
+lieblingstier:animal preferido|favourite animal
+lied:canção|song
+liest:lês / lê|read / reads
+links:à esquerda|on the left
+lissabon:Lisboa|Lisbon
+lust:vontade|desire, fancy
+lustig:engraçado|funny
+lädt:convida|invites
+läufst:corres|run
+läuft:corre|runs
+mach:faz|do, make
+mache:faço|do, make
+machen:fazer|to do, to make
+machst:fazes|do
+macht:faz; são (preço)|does; makes
+mag:gosto|like
+magst:gostas|like
+mal:lá (conta lá)|(softener) just
+mama:mãe|mum
+man:se (impessoal)|one, you
+mathe:matemática|maths
+mein:meu|my
+meine:minha, meus|my
+meinem:meu|my
+meinen:meu|my
+meins:meu|mine
+merci:obrigada (suíço)|thanks (Swiss)
+mia:Mia (nome)|Mia (name)
+mich:me|me
+milch:leite|milk
+minuten:minutos|minutes
+mir:me, a mim; comigo|me, to me
+mit:com|with
+mitenand:todos juntos (suíço)|everyone (Swiss)
+mitkommen:vir também|to come along
+moment:momento|moment
+montag:segunda-feira|Monday
+morgen:manhã; amanhã|morning; tomorrow
+moritz:Moritz (St. Moritz)|Moritz (St. Moritz)
+morn:amanhã (suíço)|tomorrow (Swiss)
+muss:tenho de, tem de|must, have to
+musst:tens de|must, have to
+möchte:queria|would like
+möchtest:querias, queres|would like
+mögen:gostamos|like
+müde:cansada|tired
+müssen:temos de|must
+nach:para; depois|to; after
+nachricht:mensagem|message
+nacht:noite|night
+namen:nome|name
+natürlich:claro|of course
+nehme:tomo|take
+nein:não|no
+nett:simpático|nice
+nicht:não|not
+nichts:nada|nothing
+nie:nunca|never
+nimm:toma, leva|take
+noch:ainda; mais|still; more
+nudeln:massa|pasta
+nur:só|only
+nächste:próxima|next
+oft:muitas vezes|often
+oh:oh|oh
+okay:está bem|OK
+oma:avó|grandma
+papa:pai|dad
+park:parque|park
+party:festa|party
+pass:cuidado (aufpassen)|watch (out)
+pasta:massa|pasta
+pause:intervalo|break
+pferd:cavalo|horse
+pizza:pizza|pizza
+puppe:boneca|doll
+putze:lavo, limpo|brush, clean
+putzen:lavar, limpar|to brush, to clean
+pyjama:pijama|pyjamas
+regen:chuva|rain
+regnet:chove|rains
+rufe:ligo|call
+rufen:ligamos|call
+rufst:ligas|call
+ruft:liga|calls
+saft:sumo|juice
+sagt:diz|says
+samstag:sábado|Saturday
+satt:cheia (sem fome)|full
+schau:olha|look
+scheint:brilha|shines
+schirm:guarda-chuva|umbrella
+schlaf:dorme|sleep
+schlafe:durmo|sleep
+schlafen:dormir|to sleep
+schlitten:trenó|sledge
+schläfst:dormes|sleep
+schläft:dorme|sleeps
+schmeckt:sabe (sabor)|tastes
+schnee:neve|snow
+schneemann:boneco de neve|snowman
+schneien:nevar|to snow
+schneit:neva|snows
+schnell:depressa|quickly
+schoggi:chocolate (suíço)|chocolate (Swiss)
+schokolade:chocolate|chocolate
+schon:já|already
+schreib:escreve|write
+schreibe:escrevo|write
+schreibst:escreves|write
+schreibt:escreve|writes
+schuh:sapato|shoe
+schule:escola|school
+schweiz:Suíça|Switzerland
+schweizerdeutsch:suíço-alemão|Swiss German
+schwer:difícil; pesado|hard; heavy
+schwester:irmã|sister
+schwimmen:nadar|to swim
+schön:bonito|nice, beautiful
+sechs:seis|six
+sehe:vejo|see
+sehen:ver|to see
+sehr:muito|very
+seit:desde|since
+sie:ela; eles; você (Sie)|she; they; you (Sie)
+sieben:sete|seven
+siehst:vês|see
+sii:ser (suíço)|be (Swiss)
+sind:somos, são|are
+ski:esqui|ski
+so:tão|so
+sommer:verão|summer
+sonne:sol|sun
+sonntag:domingo|Sunday
+spass:diversão|fun
+spazieren:passear|to walk
+spiel:jogo|game
+spiele:brinco, jogo|play
+spielen:brincar, jogar|to play
+spielst:brincas, jogas|play
+spielt:brinca, joga|plays
+spinat:espinafres|spinach
+spreche:falo|speak
+sprechen:falar|to speak
+sprichst:falas|speak
+spricht:fala|speaks
+spät:tarde|late
+später:mais tarde|later
+st:São (St.)|Saint (St.)
+stark:forte|strong
+steh:levanta-te (aufstehen)|get (up)
+stehe:levanto(-me) (aufstehen)|get (up)
+stehst:levantas(-te) (aufstehen)|get (up)
+streicheln:fazer festas|to stroke
+stunden:horas|hours
+stück:bocado|piece
+super:ótimo|great
+suppe:sopa|soup
+süss:querida, doce|cute, sweet
+tablette:comprimido|tablet
+tag:dia|day
+tasche:saco|bag
+teuer:caro|expensive
+tier:animal|animal
+tiere:animais|animals
+tieren:animais|animals
+tierärztin:veterinária|vet
+toilette:casa de banho|toilet
+toll:fantástico|great
+tom:Tom (nome)|Tom (name)
+treffe:encontro|meet
+treffen:encontrar(-se)|to meet
+triffst:encontras|meet
+trinke:bebo|drink
+trinken:beber|to drink
+trinkt:bebe|drinks
+tschüss:adeus, tchau|bye
+tun:fazem (doem: weh tun)|do (hurt: weh tun)
+tut:faz (dói: tut weh)|does (hurts: tut weh)
+uf:até (suíço)|until (Swiss)
+uhr:horas|o'clock
+um:às|at
+und:e|and
+uns:nos|us
+velo:bicicleta (suíço)|bike (Swiss)
+vergessen:esquecido|forgotten
+vermissen:ter saudades|to miss
+verspätung:atraso|delay
+verstecken:escondidas|hide-and-seek
+verstehe:percebo|understand
+verstehst:percebes|understand
+versuchen:tentar|to try
+viel:muito|a lot
+vielen:muitos|many
+vielmals:muitas vezes|many times
+vier:quatro|four
+vilmal:muitas vezes (suíço)|many times (Swiss)
+vogel:pássaro|bird
+voll:cheio|full
+von:de|from
+vor:de (medo de); antes|of; before
+wach:acordada|awake
+wald:floresta|forest
+wann:quando|when
+war:estava, foi|was
+waren:estávamos, fomos|were
+warm:quente|warm
+warst:estavas|were
+warten:esperar|to wait
+wartest:esperas|wait
+was:o quê|what
+wasche:lavo|wash
+wasser:água|water
+weggli:pãozinho (suíço)|bread roll (Swiss)
+weh:dor|pain
+weiss:branco|white
+weiter:em frente, continuar|further, on
+wer:quem|who
+werde:vou (futuro); torno-me|will; become
+werden:vamos (futuro); tornar-se|will; to become
+wetter:tempo (meteorologia)|weather
+widerluege:ver de novo (suíço)|see again (Swiss)
+wie:como|how
+wieder:outra vez|again
+wiederholen:repetir|to repeat
+wiedersehen:ver de novo|seeing again
+will:quero|want
+willst:queres|want
+windig:ventoso|windy
+winter:inverno|winter
+wir:nós|we
+wird:vai (futuro); fica|will; becomes
+wirst:vais (futuro)|will
+wo:onde|where
+woche:semana|week
+wochenende:fim de semana|weekend
+wohne:moro|live
+wohnen:morar|to live
+wohnst:moras|live
+wohnt:mora|lives
+wäschst:lavas|wash
+zahlen:pagar; números|to pay; numbers
+zahn:dente|tooth
+zehn:dez|ten
+zeit:tempo|time
+zieh:veste, calça (anziehen)|put on (anziehen)
+ziehe:visto (anziehen)|put on (anziehen)
+zimmer:quarto|room
+zoo:jardim zoológico|zoo
+zu:a, para; demasiado; fechado|to; too; closed
+zuerst:primeiro|first
+zug:comboio|train
+zum:ao, para o|to the
+zurückrufen:voltar a ligar|to call back
+zusammen:juntos|together
+zwei:dois|two
+zählst:contas|count
+zähne:dentes|teeth
+zürich:Zurique|Zurich
+äpfel:maçãs|apples
+übermorgen:depois de amanhã|the day after tomorrow
