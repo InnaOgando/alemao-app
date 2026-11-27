@@ -48,6 +48,7 @@ async function ask(system: string, user: string): Promise<Record<string, unknown
   return JSON.parse(data.choices?.[0]?.message?.content || "{}");
 }
 
+const TEACHER_EN = `You are the German teacher of a learner whose language is English (level A1). The goal is to live and work in German-speaking Switzerland. ALWAYS explain in simple English, short and clear, with 1 example. Standard German with Swiss spelling (always "ss", never "ß"). Wherever the format below says "português"/"pt", use ENGLISH instead (the "pt" fields hold the English translation). Reply ONLY with valid JSON.`;
 const TEACHER = `És o professor de alemão de um aluno que fala português de Portugal (nível A1). O objetivo é viver e trabalhar na Suíça alemã. Explicações SEMPRE em português de Portugal, curtas, claras, com 1 exemplo. Alemão padrão com ortografia suíça (sempre "ss", nunca "ß"). Responde APENAS com JSON válido.`;
 
 Deno.serve(async (req) => {
@@ -61,11 +62,17 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
     const action = String(body.action || "");
-    const course = String(body.course || "de-pt");
+    if (action === "delete_account") {
+      const { error } = await admin.auth.admin.deleteUser(user.id);
+      if (error) return json({ error: "delete_failed", message: error.message }, 500);
+      return json({ ok: true });
+    }
     if (!LIMITS[action]) return json({ error: "unknown_action" }, 400);
 
     // limits
-    const { data: prof } = await admin.from("lang_profiles").select("role,plan").eq("id", user.id).maybeSingle();
+    const { data: prof } = await admin.from("lang_profiles").select("role,plan,ui_lang,course").eq("id", user.id).maybeSingle();
+    const course = String(prof?.course || body.course || "de-pt");
+    const SYS = prof?.ui_lang === "en" ? TEACHER_EN : TEACHER;
     const tier = prof?.plan === "pro" || prof?.role === "admin" ? "pro" : "free";
     const limit = LIMITS[action][tier] * (prof?.role === "admin" ? 5 : 1);
     const today = new Date().toISOString().slice(0, 10);
@@ -83,7 +90,7 @@ Deno.serve(async (req) => {
 
     if (action === "check" || action === "explain") {
       const { pt = "", expected = "", given = "" } = body;
-      const out = await ask(TEACHER, `Frase em português: "${pt}". Tradução de referência: "${expected}". O aluno escreveu: "${given}".
+      const out = await ask(SYS, `Frase em português: "${pt}". Tradução de referência: "${expected}". O aluno escreveu: "${given}".
 ${action === "check"
   ? `A tradução do aluno está correta? Aceita variações naturais e outra ordem válida; ignora maiúsculas e pontuação. JSON: {"certa": true|false, "explicacao": "1-2 frases"}`
   : `Explica o(s) erro(s) do aluno: que regra falhou, porquê, e dá 1 exemplo certo. JSON: {"explicacao": "2-4 frases simples"}`}`);
@@ -91,7 +98,7 @@ ${action === "check"
     }
 
     if (action === "analyze") {
-      const out = await ask(TEACHER, `Vocabulário que o aluno já estudou: ${vocab}.
+      const out = await ask(SYS, `Vocabulário que o aluno já estudou: ${vocab}.
 Erros recentes:
 ${errors}
 Tarefa: 1) agrupa os erros por tipo (ex.: artigos/género, conjugação, pronomes, ordem das palavras, ortografia) e explica a regra de cada tipo numa frase simples com um exemplo; 2) cria 8 frases NOVAS para traduzir de português para alemão que treinem esses pontos fracos, misturando verbos e palavras de dias diferentes (incluindo os mais antigos), sobretudo com vocabulário conhecido e no máximo 1 palavra nova por frase; 3-8 palavras por frase.
@@ -106,7 +113,7 @@ JSON: {"resumo":"1-2 frases","erros":[{"tipo":"","regra":"","exemplo":""}],"exer
     if (!row) return json({ error: "lesson_not_unlocked" }, 400);
     if (row.data.personalized) return json({ ok: true, already: true });
     const words = JSON.stringify(row.data.words || []);
-    const out = await ask(TEACHER, `Lição do dia ${day}. Palavras novas: ${words}.
+    const out = await ask(SYS, `Lição do dia ${day}. Palavras novas: ${words}.
 Vocabulário de dias anteriores: ${vocab}.
 Erros recentes do aluno:
 ${errors}
