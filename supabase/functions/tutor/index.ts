@@ -72,6 +72,18 @@ Deno.serve(async (req) => {
       if (error || !data?.properties?.hashed_token) return json({ error: "link_failed", message: error?.message }, 500);
       return json({ token_hash: data.properties.hashed_token });
     }
+    if (action === "admin_set_password") {
+      const { data: me } = await admin.from("lang_profiles").select("role").eq("id", user.id).maybeSingle();
+      if (me?.role !== "admin") return json({ error: "forbidden" }, 403);
+      const email = String(body.email || "").trim().toLowerCase(), password = String(body.password || "");
+      if (password.length < 6) return json({ error: "bad_password" }, 400);
+      const { data: list } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+      const target = (list?.users || []).find((u) => (u.email || "").toLowerCase() === email);
+      if (!target) return json({ error: "not_found" }, 404);
+      const { error } = await admin.auth.admin.updateUserById(target.id, { password, email_confirm: true });
+      if (error) return json({ error: "failed", message: error.message }, 500);
+      return json({ ok: true });
+    }
     if (!LIMITS[action]) return json({ error: "unknown_action" }, 400);
 
     // limits
