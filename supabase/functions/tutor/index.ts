@@ -67,6 +67,11 @@ Deno.serve(async (req) => {
       if (error) return json({ error: "delete_failed", message: error.message }, 500);
       return json({ ok: true });
     }
+    if (action === "device_link") {
+      const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email: user.email! });
+      if (error || !data?.properties?.hashed_token) return json({ error: "link_failed", message: error?.message }, 500);
+      return json({ token_hash: data.properties.hashed_token });
+    }
     if (!LIMITS[action]) return json({ error: "unknown_action" }, 400);
 
     // limits
