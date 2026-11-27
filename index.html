@@ -816,6 +816,77 @@ function renderTreino(){
 }
 let trSub = "rever";
 
+
+/* ---------- "Porquê?" rule explanations next to an error ---------- */
+const GENDER = {auto:"das",haus:"das",hund:"der",zeit:"die",hunger:"der",kaffee:"der",wasser:"das",arbeit:"die",park:"der",supermarkt:"der",fuss:"der",pause:"die",wochenende:"das",brot:"das",geld:"das",wohnung:"die",tag:"der",woche:"die",arzt:"der",bus:"der",zug:"der",uhr:"die",familie:"die",freund:"der",frau:"die",mann:"der",kind:"das",stadt:"die",zimmer:"das",bett:"das",küche:"die",bad:"das",frühstück:"das",hotel:"das",gast:"der",chef:"der",bahnhof:"der",strasse:"die",hilfe:"die",problem:"das",schwester:"die",bruder:"der",katze:"die",buch:"das",tisch:"der",tür:"die",bier:"das",milch:"die",apfel:"der"};
+const ARTS = ["der","die","das","den","dem","des","ein","eine","einen","einem","einer","kein","keine","keinen","keinem","keiner"];
+const PRONS = {ich:"eu",du:"tu",er:"ele",sie:"ela / eles",es:"isto (neutro)",wir:"nós",ihr:"vocês (tu+…)",Sie:"você (formal)"};
+function genderOf(noun){
+  const n = noun.toLowerCase(); const w = lessons.flatMap(l=>l.words||[]).find(x=>x.art && x.word.toLowerCase()===n);
+  return w ? w.art : GENDER[n] || GENDER[unUml(n)] || null;
+}
+function verbOfForm(f){
+  f=f.toLowerCase(); for(const w of lessons.flatMap(l=>l.words||[])) if(w.conj && w.conj.some(x=>x.toLowerCase()===f)) return w; return null;
+}
+const conjRow = v => `<table class="conj" style="margin-top:6px"><tbody>${PRON.map((p,i)=>`<tr><th>${esc(p)}</th><td><b>${esc(v.conj[i])}</b></td></tr>`).join("")}</tbody></table>`;
+function explainError(given, expected){
+  const G = normS(given).split(" ").filter(Boolean), E = String(expected).replace(/[.,!?;:«»"“”]/g," ").split(/\s+/).filter(Boolean);
+  const gl = G.map(w=>unUml(w)), out = [], seen = new Set();
+  const add = (k,t,h)=>{ if(!seen.has(k)){ seen.add(k); out.push({t,h}); } };
+  E.forEach((ew,i)=>{
+    const e = ew.toLowerCase(), eu = unUml(e);
+    if(gl.includes(eu)) return;                         // she wrote this word right
+    const near = G[i] ?? "";
+    if(ARTS.includes(e)){
+      const noun = E[i+1] || "", g = genderOf(noun);
+      const gLab = {der:"🔵 masculino (der)",die:"🔴 feminino (die)",das:"🟢 neutro (das)"}[g]||"";
+      if(/^(ein|kein|d)en$/.test(e) && g==="der"){
+        add("acc","Porquê <b>"+esc(ew)+"</b>?",`<b>${esc(noun)}</b> é ${gLab}. Aqui é o <b>objeto</b> do verbo (o que se tem, vê, compra, quer…), e o masculino muda: <b>der → den</b>, <b>ein → einen</b>, <b>kein → keinen</b>. O feminino e o neutro não mudam.<br>• Das ist <b>ein</b> Hund. (sujeito)<br>• Ich habe <b>einen</b> Hund. (objeto)`);
+      } else if(/^k?eine$|^die$/.test(e) || /^k?ein$|^das$|^der$/.test(e)){
+        add("gen"+e,"Porquê <b>"+esc(ew)+"</b>?",`<b>${esc(noun)}</b> é ${gLab||"(vê o artigo na lição)"}.<br>• 🔵 der e 🟢 das → <b>ein</b> / <b>kein</b><br>• 🔴 die → <b>eine</b> / <b>keine</b><br>O género em alemão nem sempre é igual ao português: <i>a</i> casa = <b>das</b> Haus.`);
+      } else add("art"+e,"Artigo","O artigo certo aqui é <b>"+esc(ew)+"</b>. Depende do género da palavra (der/die/das) e da função na frase (sujeito ou objeto) — vê o Guia → Artigos e casos.");
+      return;
+    }
+    if(PRONS[e] !== undefined || PRONS[ew]){
+      add("pron","Pronome: <b>"+esc(ew)+"</b>",`Em alemão: eu = <b>ich</b> · tu = <b>du</b> · ele = <b>er</b> · ela = <b>sie</b> · nós = <b>wir</b> · vocês = <b>ihr</b> · eles/elas = <b>sie</b> · você (formal) = <b>Sie</b>.${near && PRONS[near]!==undefined?`<br>Escreveste <b>${esc(near)}</b> = ${esc(PRONS[near])}.`:""}`);
+      return;
+    }
+    const v = verbOfForm(e);
+    if(v){
+      const subj = E[i-1] && PRONS[E[i-1].toLowerCase()]!==undefined ? E[i-1] : (E[i+1]||"");
+      const gv = near ? verbOfForm(near) : null;
+      const extra = gv && gv.word!==v.word ? `Escreveste uma forma de <b>${esc(gv.word)}</b> (${esc(gv.pt)}), mas aqui o verbo é <b>${esc(v.word)}</b> (${esc(v.pt)}).<br>` : "";
+      add("verb"+v.word,"Verbo <b>"+esc(v.word)+"</b> com <b>"+esc(subj)+"</b>",`${extra}A terminação muda com a pessoa:${conjRow(v)}`);
+      return;
+    }
+    if(e==="zu"||e==="nach"){ if(E.join(" ").toLowerCase().includes("hause")) add("hause","zu Hause / nach Hause","<b>zu Hause</b> = em casa (estar, sem movimento)<br><b>nach Hause</b> = para casa (ir, com movimento)"); return; }
+    if(e==="aus"){ add("aus","aus = de (origem)","Para dizer de onde vens: <b>Ich komme aus Portugal.</b> / <b>Ich bin aus Portugal.</b>"); return; }
+    if(near && unUml(normS(near))!==eu && near.length>2 && eu.length>2){
+      const dist = [...eu].filter((c,j)=>c!==unUml(near)[j]).length;
+      if(dist<=2) add("sp"+e,"Ortografia: <b>"+esc(ew)+"</b>",`Escreveste <b>${esc(near)}</b>. Lembra: <b>z</b> soa «ts», <b>eu</b> soa «oi», <b>ie</b> soa «i» longo, <b>ei</b> soa «ai», <b>w</b> soa «v».`);
+    }
+  });
+  const gs = [...G].map(unUml).sort().join(" "), es = E.map(w=>unUml(w.toLowerCase())).sort().join(" ");
+  if(gs===es && G.map(unUml).join(" ")!==E.map(w=>unUml(w.toLowerCase())).join(" "))
+    add("order","Ordem das palavras","As palavras estão certas, mas a ordem não. Regras: o <b>verbo</b> vai sempre em <b>2.º lugar</b>; depois, primeiro <b>quando</b> (heute) e depois <b>onde</b> (zu Hause): Sie ist <b>heute zu Hause</b>.");
+  if(!out.length && String(given).trim()) add("caps","Compara com a frase certa","As palavras sublinhadas a vermelho são as que faltam ou estão diferentes. Os substantivos levam sempre <b>maiúscula</b> (das <b>H</b>aus).");
+  return out;
+}
+function whyButton(given, expected){
+  return ` <button class="btn ghost" type="button" data-why="${esc(JSON.stringify([given,expected]))}" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">💡 Porquê?</button>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-why]"); if(!b) return;
+  e.stopPropagation();
+  const box = b.nextElementSibling && b.nextElementSibling.classList.contains("whybox") ? b.nextElementSibling : null;
+  if(box){ box.remove(); return; }
+  const [g,x] = JSON.parse(b.dataset.why);
+  const items = explainError(g,x);
+  const d = document.createElement("div"); d.className="whybox tip"; d.style.marginTop="10px"; d.style.textAlign="left";
+  d.innerHTML = items.map(it=>`<div style="margin-bottom:8px"><b>💡 ${it.t}</b><div style="margin-top:4px">${it.h}</div></div>`).join("");
+  b.insertAdjacentElement("afterend", d);
+}, true);
+
 /* ---------- guide (fixed reference) ---------- */
 const S = t => `<b>${esc(t)}</b><button class="g" type="button" data-say="${esc(t)}" aria-label="Ouvir">🔊</button>`;
 const TB = (head, rows) => `<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -1068,7 +1139,7 @@ $("#view").addEventListener("submit", e=>{
     const ok = res!=="no"; record({de:c.de,pt:c.pt,verb:c.verb,kind:c.kind},trSub==="prof"?"professor":"treino",inp.value,ok);
     speak(c.de);
     if(ok){ S.score++; inp.classList.add("right"); fb.innerHTML = res==="uml" ? `✅ Certo — atenção aos tremas: <b>${esc(c.de)}</b>` : "✅ Certo!"; }
-    else { inp.classList.add("wrong"); fb.innerHTML = `❌ Certo: <b>${markWords(inp.value,c.de)}</b>${(c.alt||[]).length?`<br><span class="pron">também: ${esc(c.alt.join(" / "))}</span>`:""}${sampleFn?`<br><button class="btn ghost" type="button" data-act="aiCheck" data-q="${esc(JSON.stringify({pt:c.pt,de:c.de,given:inp.value,where:"treino"}))}" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">🤔 Perguntar ao professor se a minha está certa</button>`:""}`; }
+    else { inp.classList.add("wrong"); fb.innerHTML = `❌ Certo: <b>${markWords(inp.value,c.de)}</b>${(c.alt||[]).length?`<br><span class="pron">também: ${esc(c.alt.join(" / "))}</span>`:""}${sampleFn?`<br><button class="btn ghost" type="button" data-act="aiCheck" data-q="${esc(JSON.stringify({pt:c.pt,de:c.de,given:inp.value,where:"treino"}))}" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">🤔 Perguntar ao professor se a minha está certa</button>`:""}${whyButton(inp.value,c.de)}`; }
     const nv = Object.entries(c.novas||{}); if(nv.length) fb.insertAdjacentHTML("beforeend", `<div class="pron">📌 Palavra nova: ${nv.map(([k,v])=>`<b>${esc(k)}</b> = ${esc(v)}`).join(" · ")}</div>`);
     $("#trNext").hidden=false; return;
   }
@@ -1081,7 +1152,7 @@ $("#view").addEventListener("submit", e=>{
     if(g===r){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo! <span class="pron">${esc(c.pt)}</span>`; }
     else if(unUml(g)===unUml(r)){ dt.score++; inp.classList.add("right"); fb.innerHTML=`✅ Certo — atenção aos tremas: <b>${esc(c.de)}</b>`; }
     else { inp.classList.add("wrong"); const mine=new Set(unUml(g).split(" "));
-      fb.innerHTML=`❌ Certo: <b>${esc(c.de).split(" ").map(w=>mine.has(unUml(normS(w)))?w:`<u style="color:var(--bad)">${w}</u>`).join(" ")}</b><br><span class="pron">${esc(c.pt)}</span>`; }
+      fb.innerHTML=`❌ Certo: <b>${esc(c.de).split(" ").map(w=>mine.has(unUml(normS(w)))?w:`<u style="color:var(--bad)">${w}</u>`).join(" ")}</b><br><span class="pron">${esc(c.pt)}</span>${whyButton(inp.value,c.de)}`; }
     $("#dtNext").hidden=false; return;
   }
   if(e.target.id==="nmForm"){
@@ -1105,9 +1176,9 @@ $("#view").addEventListener("submit", e=>{
     if(q.full){
       const mine = new Set(normS(inp.value).split(" "));
       const marked = esc(q.answer).split(" ").map(w=>mine.has(normS(w))?w:`<u style="color:var(--bad)">${w}</u>`).join(" ");
-      $("#qzFb").innerHTML = `❌ Certo: <b>${marked}</b><br><span class="pron">${esc(q.p.pt)}</span><br><button class="btn ghost" type="button" data-act="selfOk" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">✓ A minha também está certa</button>${sampleFn?` <button class="btn ghost" type="button" data-act="aiCheck" data-q="${esc(JSON.stringify({pt:q.p.pt,de:q.answer,given:inp.value,where:"quiz"}))}" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">🤔 Perguntar ao professor</button>`:""}`;
+      $("#qzFb").innerHTML = `❌ Certo: <b>${marked}</b><br><span class="pron">${esc(q.p.pt)}</span><br><button class="btn ghost" type="button" data-act="selfOk" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">✓ A minha também está certa</button>${sampleFn?` <button class="btn ghost" type="button" data-act="aiCheck" data-q="${esc(JSON.stringify({pt:q.p.pt,de:q.answer,given:inp.value,where:"quiz"}))}" style="margin-top:8px;flex:none;padding:8px 14px;min-height:40px">🤔 Perguntar ao professor</button>`:""}${whyButton(inp.value,q.answer)}`;
     } else
-    $("#qzFb").innerHTML = (missArt?"⚠️ Falta o artigo. ":"❌ ")+`Certo: <b>${esc(q.answer)}</b>`;
+    $("#qzFb").innerHTML = (missArt?"⚠️ Falta o artigo. ":"❌ ")+`Certo: <b>${esc(q.answer)}</b>`+(q.type==="sent-type"&&q.p?whyButton((q.parts?q.parts.before:"")+inp.value+(q.parts?q.parts.after:""),q.p.de):whyButton(inp.value,q.answer));
     qz.mistakes.push({q:qzLabel(q), a:q.answer});
   }
   if(q.parts) revealSentence(q);
